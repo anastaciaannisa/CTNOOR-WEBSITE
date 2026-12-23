@@ -633,12 +633,9 @@ highlightSection();
   const list = document.querySelector("#review-list");
   const empty = document.querySelector("#review-empty");
   const status = document.querySelector("#review-status");
-  const key = "ctnoor-customer-reviews-v1";
+  // Paste the deployed Apps Script URL here after you create and deploy it.
+  const reviewApiUrl = "https://script.google.com/a/macros/siswa.upsi.edu.my/s/AKfycbynVPoZ3xBeqrQ04XCvxyH63-2_xX6VJieVTyIN9L5QTgz6qSx7lQrPETHGZx_kTuVg/exec";
   let reviews = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(saved)) reviews = saved.filter((item) => item && typeof item.name === "string" && typeof item.comment === "string" && Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 5).slice(0, 50);
-  } catch {}
 
   function render() {
     list.replaceChildren();
@@ -655,32 +652,71 @@ highlightSection();
       const comment = document.createElement("p");
       comment.textContent = review.comment;
       item.append(heading, stars, comment);
+      if (review.reply) {
+        const reply = document.createElement("p");
+        const label = document.createElement("strong");
+        label.textContent = "Balasan CTNOOR: ";
+        reply.append(label, document.createTextNode(review.reply));
+        item.append(reply);
+      }
       list.append(item);
     });
   }
 
+  function loadReviews() {
+    if (!/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)/.test(reviewApiUrl)) return;
+    const callbackName = "ctnoorReviewsCallback";
+    window[callbackName] = (data) => {
+      reviews = Array.isArray(data) ? data.filter((item) => item && typeof item.name === "string" && typeof item.comment === "string" && Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 5).slice(0, 100) : [];
+      render();
+      delete window[callbackName];
+    };
+    const script = document.createElement("script");
+    script.src = reviewApiUrl + "?callback=" + callbackName;
+    script.onerror = () => { status.textContent = "Ulasan belum dapat dimuat. Sila cuba lagi nanti."; delete window[callbackName]; };
+    document.head.append(script);
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!/^https:\/\/script\.google\.com\/(?:macros\/s\/|a\/macros\/[^/]+\/s\/)/.test(reviewApiUrl)) {
+      status.textContent = "Sambungan Google Sheet belum disiapkan. Sila hubungi CTNOOR melalui WhatsApp.";
+      return;
+    }
     const data = new FormData(form);
     const review = { name: String(data.get("name")).trim(), rating: Number(data.get("rating")), comment: String(data.get("comment")).trim() };
     if (!review.name || !review.comment || !Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5) {
       status.textContent = "Sila isi nama, pilih penilaian 1 hingga 5 bintang dan tulis ulasan.";
       return;
     }
-    reviews.unshift(review);
-    reviews = reviews.slice(0, 50);
-    try {
-      localStorage.setItem(key, JSON.stringify(reviews));
-      status.textContent = "Terima kasih! Ulasan anda telah ditambah pada peranti ini.";
-    } catch {
-      reviews.shift();
-      status.textContent = "Ulasan tidak dapat disimpan pada peranti ini. Sila cuba lagi.";
-      return;
+    const frameName = "ctnoor-review-submit-frame";
+    let frame = document.querySelector("#" + frameName);
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.id = frameName;
+      frame.name = frameName;
+      frame.hidden = true;
+      document.body.append(frame);
     }
+    const submit = document.createElement("form");
+    submit.method = "POST";
+    submit.action = reviewApiUrl;
+    submit.target = frameName;
+    Object.entries(review).forEach(([name, value]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = String(value);
+      submit.append(input);
+    });
+    document.body.append(submit);
+    submit.submit();
+    submit.remove();
+    status.textContent = "Terima kasih! Ulasan dihantar dan akan dipaparkan selepas CTNOOR meluluskannya.";
     form.reset();
-    render();
+    window.setTimeout(loadReviews, 1800);
   });
-  render();
+  loadReviews();
 })();</script></body>
 </html>
 
