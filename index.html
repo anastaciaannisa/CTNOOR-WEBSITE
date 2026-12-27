@@ -226,7 +226,7 @@ footer { background: #4c1111; border-top: 3px solid var(--gold); }
 }
 
 </style>
-<link rel="stylesheet" href="design-4.css"></head>
+<link rel="stylesheet" href="design-4.css"><link rel="stylesheet" href="refinements.css"></head>
 <body>
   <a class="skip" href="#utama">Langkau ke kandungan</a>
   <header><div class="wrap bar">
@@ -251,10 +251,19 @@ footer { background: #4c1111; border-top: 3px solid var(--gold); }
           <p>Rasai keenakan kuih tradisional yang sesuai dinikmati bersama keluarga dan insan tersayang.</p>
           <div class="actions"><a class="button" href="#produk">Lihat Produk <span aria-hidden="true">↗</span></a><a class="button outline" href="#koleksi">Teroka Koleksi</a></div>
         </div>
-        <figure class="hero-art hero-feature">
-          <img src="assets/scene-peneram.webp" width="700" height="700" alt="Peneram CTnoor" fetchpriority="high">
-          <figcaption>CTNOOR · Koleksi Kuih</figcaption>
-        </figure>
+        <div class="spotlight" aria-label="Sorotan produk CTNOOR">
+          <div class="spotlight-top"><span class="spotlight-kicker">Sorotan CTNOOR</span><span class="spotlight-number">01 / 04</span></div>
+          <div class="spotlight-stage"><img class="spotlight-image" src="assets/scene-peneram.webp" width="700" height="700" alt="Peneram CTnoor" fetchpriority="high"></div>
+          <div class="spotlight-info"><div><h2>Peneram CTnoor</h2><p>RM 15.00</p></div>
+            <button class="button" type="button" data-cart-add="0" aria-label="Tambah Peneram CTnoor ke troli">Tambah ke Troli</button>
+          </div>
+          <p class="spotlight-description">Kuih tradisional berbentuk cincin, sesuai dinikmati bersama teh atau kopi.</p><div class="spotlight-tabs" aria-label="Pilih produk sorotan">
+            <button type="button" aria-label="Peneram CTnoor" aria-pressed="true">01</button>
+            <button type="button" aria-label="Popia Simpul" aria-pressed="false">02</button>
+            <button type="button" aria-label="Karipap Mini" aria-pressed="false">03</button>
+            <button type="button" aria-label="Mini Rempeyek" aria-pressed="false">04</button>
+          </div>
+        </div>
       </div>
     </section>
     <!-- CTNOOR COLLECTION SHOWCASE -->
@@ -380,8 +389,8 @@ footer { background: #4c1111; border-top: 3px solid var(--gold); }
       <div class="wrap split">
         <div class="about-logo" aria-hidden="true"><img src="assets/ctnoor-logo-transparent.png" width="328" height="170" alt="" loading="lazy"></div>
         <div><h2>Mengenali CTNOOR</h2>
-          <p>CTNOOR WORLDWIDE RESOURCES merupakan sebuah perniagaan yang menjalankan aktiviti penyediaan, pembungkusan dan pengedaran makanan serta minuman.</p>
-          <p>Kami memberi tumpuan kepada penyediaan produk yang dapat memenuhi keperluan pelanggan serta memperkenalkan pilihan makanan kepada masyarakat.</p>
+          <p>CTNOOR WORLDWIDE RESOURCES merupakan sebuah perniagaan keluarga yang telah beroperasi sejak tahun 1993, menghasilkan pelbagai produk makanan tradisional Melayu seperti kuih peneram, rempeyek dan karipap mini.</p>
+          <p>Berbekalkan resipi warisan turun-temurun serta komitmen terhadap kualiti, CTNOOR terus berkembang dengan menggabungkan keaslian rasa tradisional dan teknologi moden dalam pengeluaran. Kini, di bawah pengurusan generasi ketiga, CTNOOR komited untuk memperluas pasaran dan memperkenalkan keunikan makanan tradisional Melayu kepada lebih ramai pelanggan di seluruh Malaysia.</p>
         </div>
       </div>
     </section>
@@ -534,7 +543,7 @@ footer { background: #4c1111; border-top: 3px solid var(--gold); }
         </dl>
       </div>
     </section>
-  </main>
+  </main><a class="floating-cart" href="#troli"><span class="float-count" aria-hidden="true">0</span><span>Troli <small>RM 0.00</small></span></a>
   <footer><div class="wrap">© 2026 CTNOOR WORLDWIDE RESOURCES</div></footer>
 <script>const menu = document.querySelector("#menu");
 const nav = document.querySelector("#nav");
@@ -731,7 +740,7 @@ highlightSection();
       comment.textContent = review.comment;
       item.append(heading, stars, comment);
       if (review.reply) {
-        const reply = document.createElement("p");
+        const reply = document.createElement("p"); reply.className = "review-reply";
         const label = document.createElement("strong");
         label.textContent = "Balasan CTNOOR: ";
         reply.append(label, document.createTextNode(review.reply));
@@ -847,7 +856,7 @@ highlightSection();
 })();
 
 </script>
-<script src="design-4.js"></script></body>
+<script src="design-4.js"></script><script src="refinements.js"></script></body>
 </html>
 
 
