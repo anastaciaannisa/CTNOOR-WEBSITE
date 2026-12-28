@@ -80,3 +80,8 @@ body { padding-bottom:5rem; }
 @media(max-width:760px) {
   .hero-collection { max-width:480px; width:100%; margin-inline:auto; }
 }
+
+/* Karipap cursor for mouse and trackpad users. */
+@media (hover: hover) and (pointer: fine) {
+      body, body * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M2%2022C4%2010%2012%205%2020%207c6%202%209%207%2010%2012-3%206-20%2010-28%203Z%22%20fill%3D%22%23eab355%22%20stroke%3D%22%23622f16%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M4%2022c8%204%2020%201%2025-3M7%2023l1-3m3%204%201-4m3%204%201-4m3%203%201-4m3%203%201-4m3%201%201-3%22%20fill%3D%22none%22%20stroke%3D%22%239e4b21%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 22, auto; }
+    }
